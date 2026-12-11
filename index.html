@@ -697,7 +697,7 @@ body.locked{overflow:hidden}
       <div class="set-line">
         <div class="grow">
           <div class="tt" id="driveStateTxt">未选择文件夹</div>
-          <div class="dd" id="driveHint">电脑：选一个文件夹（可以是 Google Drive／OneDrive 的同步文件夹），录音会自动存进去。手机：用会议卡上的「📤 分享」保存到 Drive。</div>
+          <div class="dd" id="driveHint">电脑：选一个文件夹（可以是 Google Drive／OneDrive 的同步文件夹），录音会自动存进去。手机：点旁边的「📤 分享录音」直接把录音发到 Drive／微信／邮件。</div>
         </div>
         <button class="btn sm" id="pickDirBtn">选择文件夹</button>
         <button class="btn sm gray hide" id="clearDirBtn">取消绑定</button>
@@ -3663,7 +3663,17 @@ async function shareMeetingAudio(id){
     if(!e||e.name!=='AbortError') toast('分享失败：'+((e&&e.message)||e));
   }
 }
-document.getElementById('pickDirBtn').onclick=pickDriveDir;
+/* 不支持文件夹选择时（手机），按钮改为分享最近一条录音 */
+async function shareLatestRecording(){
+  const withAudio=meetings.filter(function(m){ return m&&m.audioId; })
+    .sort(function(a,b){ return (b.created||0)-(a.created||0); });
+  if(!withAudio.length){ toast('还没有录音，先到「📝 会议」录一条吧'); return; }
+  await shareMeetingAudio(withAudio[0].id);
+}
+document.getElementById('pickDirBtn').onclick=function(){
+  if(window.showDirectoryPicker) pickDriveDir();
+  else shareLatestRecording();
+};
 document.getElementById('clearDirBtn').onclick=clearDriveDir;
 
 function renderSettings(){
@@ -3682,59 +3692,86 @@ function renderSettings(){
   document.getElementById('faceStateTxt').textContent = !fs
     ? '此浏览器／网址不支持生物识别（需要 https 或 localhost）。密码仍可使用。'
     : ((lockCfg&&lockCfg.faceId)?'已启用：锁屏时可点「脸部／指纹解锁」。':'使用 Windows Hello／手机生物识别快速解锁。');
-  document.getElementById('driveStateTxt').textContent=driveDir?('已绑定：'+driveDir.name):'未选择文件夹';
+  document.getElementById('driveStateTxt').textContent=driveDir?('已绑定：'+driveDir.name):(window.showDirectoryPicker?'未选择文件夹':'录音保存在本机');
   document.getElementById('clearDirBtn').classList.toggle('hide',!driveDir);
   const pick=document.getElementById('pickDirBtn');
   const canPick=!!window.showDirectoryPicker;
-  pick.disabled=!canPick;
-  pick.textContent=canPick?'选择文件夹':'不支持';
+  pick.disabled=false;
+  pick.textContent=canPick?'选择文件夹':'📤 分享录音';
+  pick.classList.toggle('gray',!canPick);
   const ds=document.getElementById('driveSupport');
   if(canPick){
     ds.innerHTML='✅ 此浏览器支持直接写入文件夹。把 Google Drive／OneDrive 的同步文件夹选为保存位置，录音保存后会自动同步上云。';
   }else{
-    ds.innerHTML='⚠️ 此浏览器不能直接写入文件夹（手机常见）。录音会保存在本机；请在会议卡点「📤 分享」→ Google Drive，或用「⬇ 下载录音」。';
+    ds.innerHTML='⚠️ 手机浏览器不能直接写入文件夹（系统限制）。点「📤 分享录音」可把最近一条录音发到 Google Drive／微信／邮件；历史录音在「📝 会议」卡片上逐条分享或下载。';
   }
 }
 
 
 /* ================= 导入导出 ================= */
+function blobToB64(blob){
+  return new Promise(function(res,rej){
+    const r=new FileReader();
+    r.onload=function(){ res(String(r.result).split(',')[1]||''); };
+    r.onerror=rej;
+    r.readAsDataURL(blob);
+  });
+}
+function b64ToBlob(s,type){
+  const bin=atob(s);
+  const u=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+  return new Blob([u],{type:type||'application/octet-stream'});
+}
+function downloadJSON(obj,name){
+  const blob=new Blob([JSON.stringify(obj)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=name;
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },10000);
+}
 (function addTools(){
   const bar=document.createElement('div');
   bar.style.cssText='display:flex;gap:8px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap';
   bar.innerHTML='<button class="btn sm gray" id="expBtn">⬇ 导出备份</button>'
+               +'<button class="btn sm gray" id="expAudBtn">📼 导出(含录音)</button>'
                +'<button class="btn sm gray" id="impBtn">⬆ 导入备份</button>'
                +'<button class="btn sm gray" id="clrBtn">🧹 清空全部</button>';
   document.querySelector('.sub').after(bar);
   document.getElementById('expBtn').onclick=()=>{
-    const blob=new Blob([JSON.stringify({items:items,tasks:tasks,meetings:meetings,period:PD,body:BD},null,2)],{type:'application/json'});
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(blob);
-    a.download='个人点滴备份_'+fmtD(new Date())+'.json';
-    a.click();
-    toast('已导出（会议文字含在内，录音文件不导出）');
+    downloadJSON({items:items,tasks:tasks,meetings:meetings,period:PD,body:BD},
+      '个人点滴备份_'+fmtD(new Date())+'.json');
+    toast('已导出（文字记录，不含录音；含录音请点「📼 导出(含录音)」）');
+  };
+  document.getElementById('expAudBtn').onclick=async function(){
+    const btn=this;
+    const ids=[];
+    meetings.forEach(function(m){ if(m&&m.audioId&&ids.indexOf(m.audioId)<0) ids.push(m.audioId); });
+    if(!ids.length){ toast('没有录音可打包，已按普通备份导出'); }
+    btn.disabled=true; const old=btn.textContent; btn.textContent='打包中…';
+    const audio={}; let n=0, fail=0;
+    try{
+      for(let i=0;i<ids.length;i++){
+        try{
+          const b=await idbGet(ids[i]);
+          if(b){ audio[ids[i]]={t:b.type||'audio/webm', d:await blobToB64(b)}; n++; }
+        }catch(e){ fail++; }
+      }
+      downloadJSON({items:items,tasks:tasks,meetings:meetings,period:PD,body:BD,audio:audio},
+        '个人点滴备份_含录音_'+fmtD(new Date())+'.json');
+      toast('已导出：文字 + '+n+' 个录音'+(fail?('（'+fail+' 个失败）'):'')+'。导入到新手机即可还原录音。');
+    }catch(e){
+      toast('打包失败：'+((e&&e.message)||e)+'，可改用普通导出');
+    }
+    btn.disabled=false; btn.textContent=old;
   };
   document.getElementById('impBtn').onclick=()=>{
     const inp=document.createElement('input'); inp.type='file'; inp.accept='.json,application/json';
     inp.onchange=()=>{
       const f=inp.files[0]; if(!f) return;
       const r=new FileReader();
-      r.onload=()=>{
-        try{
-          const data=JSON.parse(r.result);
-          let addItems=[], addTasks=[], addMeetings=[];
-          if(Array.isArray(data)){ addItems=data; }
-          else{ addItems=data.items||[]; addTasks=data.tasks||[]; addMeetings=data.meetings||[]; }
-          if(!Array.isArray(addItems)||!Array.isArray(addTasks)||!Array.isArray(addMeetings)) throw 0;
-          const pd=data.period;
-          if(pd&&Array.isArray(pd.recs)){ PD=Object.assign(PD,pd); saveP(); }
-          const bd=data.body;
-          if(bd){ BD=Object.assign(BD,bd); saveBD(); }
-          addMeetings=addMeetings.filter(function(m){ return m && m.id && !meetings.some(function(x){return x.id===m.id;}); });
-          if(!confirm('导入将合并 '+(addItems.length+addTasks.length+addMeetings.length)+' 条记录，确定？（备份不含录音文件）')) return;
-          items=items.concat(addItems); tasks=tasks.concat(addTasks); meetings=meetings.concat(addMeetings);
-          save(); saveTasks(); saveMeetings(); render(); toast('导入成功 ✅');
-        }catch(e){ toast('文件格式不对'); }
-      };
+      r.onload=function(){ importBackupData(r.result); };
       r.readAsText(f);
     };
     inp.click();
@@ -3750,6 +3787,37 @@ function renderSettings(){
     render(); toast('已清空');
   };
 })();
+
+async function importBackupData(text){
+  try{
+    const data=JSON.parse(text);
+    let addItems=[], addTasks=[], addMeetings=[];
+    if(Array.isArray(data)){ addItems=data; }
+    else{ addItems=data.items||[]; addTasks=data.tasks||[]; addMeetings=data.meetings||[]; }
+    if(!Array.isArray(addItems)||!Array.isArray(addTasks)||!Array.isArray(addMeetings)) throw 0;
+    const pd=data.period;
+    if(pd&&Array.isArray(pd.recs)){ PD=Object.assign(PD,pd); saveP(); }
+    const bd=data.body;
+    if(bd){ BD=Object.assign(BD,bd); saveBD(); }
+    addMeetings=addMeetings.filter(function(m){ return m && m.id && !meetings.some(function(x){return x.id===m.id;}); });
+    const au=(data.audio&&typeof data.audio==='object')?data.audio:{};
+    const auIds=Object.keys(au);
+    const msg='导入将合并 '+(addItems.length+addTasks.length+addMeetings.length)+' 条记录'
+      +(auIds.length?('，并还原 '+auIds.length+' 个录音文件'):'（此备份不含录音）')+'，确定？';
+    if(!confirm(msg)) return false;
+    items=items.concat(addItems); tasks=tasks.concat(addTasks); meetings=meetings.concat(addMeetings);
+    save(); saveTasks(); saveMeetings();
+    let okN=0;
+    for(let i=0;i<auIds.length;i++){
+      const k=auIds[i], v=au[k];
+      if(!v||!v.d) continue;
+      try{ await idbPut(k, b64ToBlob(v.d, v.t)); okN++; }catch(e){}
+    }
+    render();
+    toast('导入成功 ✅'+(okN?(' 录音 '+okN+' 条已还原'):''));
+    return true;
+  }catch(e){ toast('文件格式不对'); return false; }
+}
 
 /* ================= 启动 ================= */
 fillCat('expense');

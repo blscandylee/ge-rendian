@@ -1176,8 +1176,170 @@ const FOOD_DB=[
  {n:'啤酒',a:[],cal:43,p:0.4,f:0,c:3.6,folate:0,ca:4,fiber:0,va:0,vb:0.02,vc:0,vd:0,ve:0},
  {n:'白酒',a:[],cal:311,p:0,f:0,c:0,folate:0,ca:0,fiber:0,va:0,vb:0,vc:0,vd:0,ve:0},
  {n:'蜂蜜',a:[],cal:304,p:0.3,f:0,c:82,folate:0,ca:6,fiber:0.2,va:0,vb:0.05,vc:0.5,vd:0,ve:0},
- {n:'白糖',a:['砂糖'],cal:387,p:0,f:0,c:100,folate:0,ca:1,fiber:0,va:0,vb:0,vc:0,vd:0,ve:0}
+ {n:'白糖',a:['砂糖'],cal:387,p:0,f:0,c:100,folate:0,ca:1,fiber:0,va:0,vb:0,vc:0,vd:0,ve:0},
+ /* ---- 水果 ---- */
+ {n:'火龙果',a:['红心火龙果','仙人掌果'],cal:55,p:1.1,f:0.4,c:13,folate:8,ca:8,fiber:3,va:0,vb:0.05,vc:3,vd:0,ve:0.2},
+ {n:'梨',a:['雪梨','鸭梨'],cal:57,p:0.4,f:0.1,c:15,folate:3,ca:9,fiber:3.1,va:6,vb:0.03,vc:4.3,vd:0,ve:0.3},
+ {n:'桃',a:['水蜜桃','蜜桃'],cal:39,p:0.9,f:0.3,c:10,folate:4,ca:6,fiber:1.5,va:32,vb:0.02,vc:6.6,vd:0,ve:0.7},
+ {n:'菠萝',a:['凤梨'],cal:50,p:0.5,f:0.1,c:13,folate:2,ca:12,fiber:1.4,va:17,vb:0.08,vc:47.8,vd:0,ve:0},
+ {n:'荔枝',a:[],cal:71,p:0.8,f:0.4,c:16,folate:10,ca:5,fiber:1.3,va:4,vb:0.04,vc:71.5,vd:0,ve:0.1},
+ {n:'樱桃',a:['车厘子'],cal:63,p:1.1,f:0.2,c:16,folate:6,ca:13,fiber:2.1,va:3,vb:0.02,vc:7,vd:0,ve:0.2},
+ {n:'柚子',a:['文旦','柚'],cal:38,p:0.8,f:0.1,c:9,folate:12,ca:4,fiber:0.4,va:68,vb:0.04,vc:61,vd:0,ve:0.1},
+ {n:'石榴',a:[],cal:83,p:1.7,f:1.2,c:19,folate:38,ca:10,fiber:4,va:0,vb:0.05,vc:10,vd:0,ve:0.5},
+ {n:'猕猴桃',a:['奇异果'],cal:61,p:1.1,f:0.5,c:15,folate:30,ca:34,fiber:3,va:4,vb:0.03,vc:92.7,vd:0,ve:1.5},
+ {n:'哈密瓜',a:['蜜瓜'],cal:34,p:0.8,f:0.1,c:8,folate:16,ca:8,fiber:0.4,va:169,vb:0.02,vc:22.8,vd:0,ve:0.1},
+ {n:'木瓜',a:[],cal:43,p:0.5,f:0.3,c:11,folate:37,ca:20,fiber:1.7,va:950,vb:0.03,vc:43,vd:0,ve:0.3},
+ {n:'柠檬',a:[],cal:29,p:1.1,f:0.3,c:6,folate:11,ca:26,fiber:2.8,va:6,vb:0.02,vc:53,vd:0,ve:0.5},
+ {n:'椰子',a:['椰肉'],cal:354,p:3.3,f:33,c:15,folate:26,ca:26,fiber:9,va:0,vb:0.04,vc:3.3,vd:0,ve:0.2},
+ {n:'山竹',a:[],cal:73,p:0.4,f:0.2,c:18,folate:13,ca:12,fiber:1.8,va:12,vb:0.04,vc:4.8,vd:0,ve:0.1},
+ {n:'柿子',a:['柿'],cal:70,p:0.6,f:0.2,c:18,folate:8,ca:6,fiber:3.6,va:162,vb:0.02,vc:12.6,vd:0,ve:0.8},
+ {n:'百香果',a:['鸡蛋果'],cal:97,p:2.2,f:0.7,c:23,folate:14,ca:12,fiber:10.4,va:0,vb:0.06,vc:30,vd:0,ve:0},
+ {n:'青枣',a:['蜜枣'],cal:61,p:1.2,f:0.2,c:14,folate:8,ca:20,fiber:1.2,va:40,vb:0.06,vc:69,vd:0,ve:0.3},
+ {n:'枇杷',a:[],cal:39,p:0.8,f:0.4,c:9,folate:7,ca:10,fiber:0.8,va:580,vb:0.02,vc:0.8,vd:0,ve:0.2},
+ {n:'杨梅',a:[],cal:30,p:0.9,f:0.2,c:6,folate:1,ca:14,fiber:1,va:0,vb:0.01,vc:9,vd:0,ve:0.5},
+ /* ---- 蔬菜 ---- */
+ {n:'白菜',a:['大白菜'],cal:17,p:1.5,f:0.1,c:3,folate:45,ca:69,fiber:0.8,va:20,vb:0.03,vc:18.7,vd:0,ve:0.7},
+ {n:'卷心菜',a:['包菜','圆白菜','高丽菜'],cal:25,p:1.3,f:0.3,c:4,folate:43,ca:40,fiber:1.8,va:5,vb:0.04,vc:40.6,vd:0,ve:0.2},
+ {n:'茄子',a:['紫瓜'],cal:25,p:1.1,f:0.2,c:3,folate:22,ca:12,fiber:1.3,va:5,vb:0.04,vc:1.7,vd:0,ve:0.3},
+ {n:'秋葵',a:['羊角豆'],cal:33,p:1.9,f:0.2,c:7,folate:60,ca:46,fiber:3.2,va:43,vb:0.1,vc:23,vd:0,ve:0.5},
+ {n:'莲藕',a:['藕'],cal:74,p:1.9,f:0.1,c:17,folate:10,ca:35,fiber:2.2,va:6,vb:0.11,vc:44,vd:0,ve:0.3},
+ {n:'芋头',a:['芋艿'],cal:79,p:2.2,f:0.5,c:18,folate:36,ca:36,fiber:1.7,va:5,vb:0.1,vc:4.5,vd:0,ve:0.3},
+ {n:'山药',a:['淮山'],cal:57,p:1.9,f:0.1,c:13,folate:33,ca:20,fiber:2,va:7,vb:0.05,vc:4.5,vd:0,ve:0.2},
+ {n:'竹笋',a:['笋'],cal:27,p:2.6,f:0.2,c:5,folate:53,ca:30,fiber:1.8,va:0,vb:0.1,vc:4,vd:0,ve:0.1},
+ {n:'海带',a:['昆布'],cal:43,p:1.7,f:0.6,c:9,folate:180,ca:168,fiber:1.3,va:3,vb:0.04,vc:1,vd:0,ve:0.5},
+ {n:'苦瓜',a:['凉瓜'],cal:17,p:1,f:0.1,c:4,folate:72,ca:19,fiber:1.7,va:6,vb:0.04,vc:84,vd:0,ve:0.5},
+ {n:'丝瓜',a:[],cal:21,p:1.1,f:0.1,c:4,folate:32,ca:14,fiber:0.6,va:64,vb:0.05,vc:5,vd:0,ve:0.2},
+ {n:'冬瓜',a:[],cal:12,p:0.3,f:0.1,c:3,folate:7,ca:19,fiber:0.7,va:13,vb:0.01,vc:13,vd:0,ve:0.02},
+ {n:'豆角',a:['四季豆'],cal:31,p:1.8,f:0.2,c:7,folate:37,ca:50,fiber:3.4,va:6,vb:0.07,vc:16,vd:0,ve:0.4},
+ {n:'韭菜',a:[],cal:26,p:1.4,f:0.4,c:4.6,folate:66,ca:38,fiber:1.4,va:1400,vb:0.16,vc:39,vd:0,ve:0.8},
+ {n:'空心菜',a:['蕹菜'],cal:19,p:2.6,f:0.3,c:3.1,folate:62,ca:99,fiber:1.6,va:470,vb:0.1,vc:25,vd:0,ve:1.5},
+ {n:'芥兰',a:['芥蓝'],cal:26,p:2.8,f:0.5,c:3,folate:60,ca:45,fiber:1.6,va:500,vb:0.1,vc:76,vd:0,ve:1},
+ {n:'茼蒿',a:['蓬蒿'],cal:24,p:1.9,f:0.3,c:3,folate:85,ca:36,fiber:1.2,va:850,vb:0.1,vc:18,vd:0,ve:0.9},
+ {n:'大蒜',a:['蒜头'],cal:149,p:5.7,f:0.5,c:33,folate:47,ca:181,fiber:2.1,va:0,vb:0.2,vc:12,vd:0,ve:0.08},
+ {n:'生姜',a:['姜'],cal:80,p:1.8,f:0.8,c:18,folate:11,ca:42,fiber:1.4,va:4,vb:0.08,vc:5,vd:0,ve:0.3},
+ {n:'香菜',a:['芫荽'],cal:23,p:1.5,f:0.4,c:4,folate:66,ca:100,fiber:1.4,va:337,vb:0.15,vc:27,vd:0,ve:0.5},
+ {n:'芦笋',a:[],cal:20,p:2.2,f:0.1,c:4,folate:149,ca:21,fiber:1.8,va:756,vb:0.09,vc:5.6,vd:0,ve:1.1},
+ {n:'木耳',a:['黑木耳'],cal:27,p:1.5,f:0.2,c:6,folate:23,ca:27,fiber:1.6,va:0,vb:0.04,vc:5,vd:0,ve:1.5},
+ {n:'苋菜',a:[],cal:25,p:2.9,f:0.4,c:4,folate:130,ca:178,fiber:2.2,va:690,vb:0.13,vc:30,vd:0,ve:1.3},
+ {n:'娃娃菜',a:[],cal:13,p:1,f:0.1,c:2,folate:30,ca:30,fiber:0.8,va:5,vb:0.03,vc:10,vd:0,ve:0.2},
+ /* ---- 肉类 ---- */
+ {n:'五花肉',a:['三层肉'],cal:508,p:9.5,f:52,c:0,folate:5,ca:22,fiber:0,va:5,vb:0.4,vc:0,vd:0.5,ve:0.3},
+ {n:'排骨',a:['猪排骨','肋排'],cal:278,p:17,f:22,c:0,folate:5,ca:12,fiber:0,va:3,vb:0.6,vc:0,vd:0.5,ve:0.3},
+ {n:'猪蹄',a:['猪脚'],cal:260,p:22,f:18,c:0,folate:1,ca:33,fiber:0,va:6,vb:0.1,vc:0,vd:0.4,ve:0.2},
+ {n:'鸡翅',a:['鸡翅中'],cal:190,p:17,f:13,c:0,folate:5,ca:20,fiber:0,va:17,vb:0.4,vc:0,vd:0.2,ve:0.3},
+ {n:'鸭肉',a:['烤鸭'],cal:240,p:19,f:19,c:0,folate:9,ca:12,fiber:0,va:50,vb:0.6,vc:0,vd:0.4,ve:0.4},
+ {n:'羊肉',a:['羊瘦肉','涮羊肉'],cal:118,p:20.5,f:3.9,c:0,folate:5,ca:9,fiber:0,va:0,vb:0.1,vc:0,vd:0.2,ve:0.3},
+ {n:'牛腩',a:[],cal:250,p:18,f:19,c:0,folate:6,ca:12,fiber:0,va:0,vb:0.8,vc:0,vd:0.3,ve:0.4},
+ {n:'牛排',a:['西冷','菲力'],cal:217,p:25,f:12,c:0,folate:6,ca:12,fiber:0,va:0,vb:1.5,vc:0,vd:0.2,ve:0.4},
+ {n:'培根',a:[],cal:541,p:37,f:42,c:1.4,folate:17,ca:198,fiber:0,va:0,vb:2.4,vc:0,vd:2.2,ve:0.5},
+ {n:'香肠',a:['热狗肠'],cal:508,p:12,f:40,c:4,folate:5,ca:30,fiber:0,va:0,vb:0.6,vc:0,vd:1.1,ve:0.4},
+ {n:'火腿',a:['方腿'],cal:263,p:16,f:18,c:2,folate:10,ca:6,fiber:0,va:0,vb:0.5,vc:0,vd:0.5,ve:0.3},
+ {n:'午餐肉',a:[],cal:250,p:12,f:18,c:10,folate:4,ca:56,fiber:0,va:0,vb:0.3,vc:0,vd:0.4,ve:0.3},
+ {n:'叉烧',a:[],cal:290,p:25,f:20,c:5,folate:6,ca:20,fiber:0,va:6,vb:0.5,vc:0,vd:0.2,ve:0.3},
+ /* ---- 海鲜 ---- */
+ {n:'鲈鱼',a:['花鲈'],cal:105,p:19,f:3.4,c:0,folate:3,ca:15,fiber:0,va:20,vb:0.1,vc:0,vd:2.5,ve:0.5},
+ {n:'草鱼',a:['鲩鱼'],cal:113,p:16,f:5,c:0,folate:5,ca:18,fiber:0,va:10,vb:0.1,vc:0,vd:2.5,ve:0.5},
+ {n:'鲤鱼',a:[],cal:109,p:17.6,f:4.1,c:0,folate:12,ca:28,fiber:0,va:15,vb:0.1,vc:0,vd:2,ve:0.5},
+ {n:'鲫鱼',a:[],cal:108,p:17.1,f:4.1,c:0,folate:12,ca:79,fiber:0,va:15,vb:0.1,vc:0,vd:2,ve:0.5},
+ {n:'螃蟹',a:['梭子蟹'],cal:103,p:17.7,f:2.6,c:0,folate:26,ca:65,fiber:0,va:40,vb:0.1,vc:0,vd:3,ve:3},
+ {n:'鱿鱼',a:['柔鱼'],cal:92,p:15.6,f:0.8,c:0,folate:16,ca:44,fiber:0,va:27,vb:0.05,vc:0,vd:0.5,ve:1},
+ {n:'蛤蜊',a:['花甲','蛤蜊肉'],cal:77,p:15.2,f:0.7,c:2,folate:13,ca:130,fiber:0,va:15,vb:0.1,vc:0,vd:0.1,ve:0.5},
+ {n:'生蚝',a:['牡蛎','蚝'],cal:68,p:10.9,f:1.5,c:4,folate:16,ca:102,fiber:0,va:5,vb:0.4,vc:1.5,vd:1.4,ve:0.4},
+ {n:'鳗鱼',a:['河鳗'],cal:184,p:18.4,f:11.6,c:0,folate:24,ca:28,fiber:0,va:16,vb:0.2,vc:0,vd:6,ve:2.7},
+ {n:'龙虾',a:[],cal:90,p:19,f:1,c:0,folate:15,ca:70,fiber:0,va:1,vb:0.2,vc:0,vd:0.1,ve:0.5},
+ {n:'鱼丸',a:['鱼滑'],cal:100,p:12,f:5,c:3,folate:5,ca:10,fiber:0,va:5,vb:0.05,vc:0,vd:0.3,ve:0.3},
+ /* ---- 主食 ---- */
+ {n:'饺子',a:['水饺','锅贴'],cal:180,p:7.5,f:4,c:25,folate:40,ca:30,fiber:1.2,va:10,vb:0.1,vc:1,vd:0,ve:0.3},
+ {n:'包子',a:['肉包','菜包'],cal:220,p:7,f:4,c:38,folate:45,ca:40,fiber:1.5,va:5,vb:0.1,vc:1,vd:0,ve:0.3},
+ {n:'馄饨',a:['云吞','抄手'],cal:120,p:5,f:3,c:17,folate:25,ca:20,fiber:0.8,va:5,vb:0.08,vc:0.5,vd:0,ve:0.2},
+ {n:'米粉',a:['桂林米粉'],cal:350,p:7,f:1,c:79,folate:10,ca:10,fiber:1,va:0,vb:0.05,vc:0,vd:0,ve:0.1},
+ {n:'河粉',a:['粿条'],cal:150,p:2,f:0.5,c:33,folate:5,ca:8,fiber:0.6,va:0,vb:0.03,vc:0,vd:0,ve:0.1},
+ {n:'油条',a:[],cal:388,p:6.9,f:17,c:51,folate:45,ca:37,fiber:1.5,va:0,vb:0.3,vc:0,vd:0,ve:1.1},
+ {n:'年糕',a:[],cal:220,p:4,f:0.5,c:49,folate:5,ca:10,fiber:0.8,va:0,vb:0.04,vc:0,vd:0,ve:0.1},
+ {n:'粽子',a:[],cal:190,p:4,f:3,c:35,folate:10,ca:15,fiber:1,va:5,vb:0.06,vc:0,vd:0,ve:0.2},
+ {n:'烧麦',a:[],cal:220,p:7,f:6,c:33,folate:30,ca:25,fiber:1.2,va:8,vb:0.1,vc:0.5,vd:0,ve:0.3},
+ {n:'肠粉',a:[],cal:110,p:2,f:0.5,c:24,folate:5,ca:10,fiber:0.5,va:0,vb:0.03,vc:0,vd:0,ve:0.1},
+ {n:'贝果',a:['面包圈'],cal:250,p:10,f:2,c:47,folate:35,ca:100,fiber:2.5,va:0,vb:0.4,vc:0,vd:0,ve:0.2},
+ /* ---- 蛋奶豆 ---- */
+ {n:'奶粉',a:['全脂奶粉'],cal:496,p:26,f:26,c:38,folate:45,ca:930,fiber:0,va:320,vb:0.7,vc:6,vd:0.3,ve:0.4},
+ {n:'皮蛋',a:['松花蛋'],cal:171,p:13,f:11,c:2,folate:30,ca:60,fiber:0,va:15,vb:0.1,vc:0,vd:2,ve:1},
+ {n:'咸蛋',a:['盐蛋'],cal:175,p:12,f:13,c:3,folate:25,ca:70,fiber:0,va:20,vb:0.1,vc:0,vd:1.5,ve:1},
+ {n:'豆干',a:['豆腐干'],cal:140,p:16,f:7,c:4,folate:30,ca:300,fiber:1,va:5,vb:0.1,vc:0,vd:0,ve:0.4},
+ /* ---- 坚果零食 ---- */
+ {n:'腰果',a:[],cal:553,p:18,f:44,c:30,folate:25,ca:38,fiber:3.3,va:0,vb:0.5,vc:0.5,vd:0,ve:1.5},
+ {n:'松子',a:[],cal:673,p:14,f:68,c:13,folate:44,ca:16,fiber:3.7,va:0,vb:0.4,vc:0.6,vd:0,ve:5.6},
+ {n:'榛子',a:[],cal:628,p:15,f:61,c:17,folate:47,ca:114,fiber:9.7,va:3,vb:0.5,vc:1.5,vd:0,ve:15},
+ {n:'薯片',a:[],cal:536,p:7,f:34,c:53,folate:25,ca:24,fiber:4,va:0,vb:0.4,vc:0,vd:0,ve:6},
+ {n:'爆米花',a:[],cal:375,p:13,f:5,c:75,folate:15,ca:7,fiber:14,va:10,vb:0.1,vc:0,vd:0,ve:0.5},
+ {n:'果冻',a:[],cal:60,p:0.5,f:0,c:15,folate:0,ca:5,fiber:0,va:0,vb:0,vc:0,vd:0,ve:0},
+ {n:'布丁',a:[],cal:130,p:3,f:3,c:22,folate:5,ca:60,fiber:0,va:20,vb:0.05,vc:0,vd:0.2,ve:0.3},
+ {n:'辣条',a:[],cal:300,p:15,f:22,c:15,folate:10,ca:40,fiber:2,va:10,vb:0.1,vc:0,vd:0,ve:2},
+ /* ---- 快餐 ---- */
+ {n:'披萨',a:['比萨'],cal:266,p:11,f:10,c:33,folate:30,ca:140,fiber:2.5,va:25,vb:0.2,vc:1,vd:0.1,ve:0.6},
+ /* ---- 饮料 ---- */
+ {n:'果汁',a:['橙汁','苹果汁'],cal:45,p:0.3,f:0.1,c:11,folate:5,ca:8,fiber:0.2,va:2,vb:0.02,vc:30,vd:0,ve:0.1},
+ {n:'绿茶',a:[],cal:1,p:0.2,f:0,c:0,folate:0,ca:2,fiber:0,va:0,vb:0,vc:0,vd:0,ve:0},
+ {n:'红茶',a:[],cal:1,p:0.1,f:0,c:0,folate:0,ca:5,fiber:0,va:0,vb:0,vc:0,vd:0,ve:0},
+ {n:'咖啡',a:['黑咖啡'],cal:2,p:0.1,f:0,c:0,folate:0,ca:3,fiber:0,va:0,vb:0,vc:0,vd:0,ve:0},
+ {n:'奶茶',a:['珍珠奶茶'],cal:100,p:1.5,f:3,c:16,folate:2,ca:40,fiber:0.2,va:10,vb:0.02,vc:0,vd:0.1,ve:0.2},
+ {n:'矿泉水',a:['纯净水'],cal:0,p:0,f:0,c:0,folate:0,ca:4,fiber:0,va:0,vb:0,vc:0,vd:0,ve:0},
+ /* ---- 常见家常菜（整道菜直接算） ---- */
+ {n:'番茄炒蛋',a:['西红柿炒蛋'],cal:90,p:6,f:5.5,c:4,folate:30,ca:40,fiber:1,va:90,vb:0.1,vc:12,vd:0.3,ve:1},
+ {n:'麻婆豆腐',a:[],cal:150,p:8,f:10,c:6,folate:25,ca:120,fiber:1.5,va:20,vb:0.1,vc:1,vd:0,ve:0.6},
+ {n:'红烧肉',a:[],cal:300,p:12,f:25,c:8,folate:5,ca:15,fiber:0.3,va:5,vb:0.2,vc:0,vd:0.4,ve:0.4},
+ {n:'宫保鸡丁',a:['宫爆鸡丁'],cal:180,p:13,f:11,c:7,folate:15,ca:25,fiber:1,va:15,vb:0.2,vc:2,vd:0.1,ve:0.6},
+ {n:'青椒肉丝',a:[],cal:160,p:11,f:10,c:6,folate:20,ca:25,fiber:1.2,va:60,vb:0.2,vc:40,vd:0,ve:0.8},
+ {n:'蛋炒饭',a:['炒饭'],cal:160,p:4,f:5,c:24,folate:15,ca:20,fiber:0.8,va:20,vb:0.06,vc:1,vd:0.2,ve:0.4},
+ {n:'咖喱鸡',a:[],cal:150,p:10,f:8,c:9,folate:20,ca:30,fiber:1.2,va:40,vb:0.2,vc:3,vd:0.2,ve:0.7},
+ {n:'清蒸鱼',a:[],cal:120,p:18,f:4,c:1,folate:8,ca:30,fiber:0.2,va:15,vb:0.1,vc:1,vd:2,ve:0.6},
+ {n:'糖醋里脊',a:[],cal:250,p:12,f:15,c:18,folate:15,ca:25,fiber:0.8,va:10,vb:0.15,vc:1,vd:0.2,ve:0.6},
+ {n:'卤鸡腿',a:[],cal:200,p:18,f:13,c:2,folate:8,ca:20,fiber:0.2,va:15,vb:0.3,vc:0,vd:0.2,ve:0.4}
 ];
+
+/* ---- 未收录食物：按关键词分类做「智能估算」（保证任何食物都能算） ---- */
+const FOOD_CATS=[
+ {n:'主食谷物',p:1,kw:['饭','面','粉','粥','馒头','面包','吐司','饺子','包子','馄饨','云吞','烧麦','肠粉','油条','饼','粽子','年糕','米线','河粉','粿','粑','三明治','汉堡','寿司','饭团','贝果','面条','米饭','意面','土司'],
+  v:{cal:150,p:4,f:1.5,c:30,folate:25,ca:20,fiber:2,va:5,vb:0.15,vc:1,vd:0,ve:0.3}},
+ {n:'汤羹',p:1,kw:['汤','羹','火锅','关东煮'],no:/面|粉|饭|粥|饺|包/,
+  v:{cal:50,p:2.5,f:2,c:4,folate:8,ca:20,fiber:0.5,va:15,vb:0.1,vc:3,vd:0.1,ve:0.3}},
+ {n:'调味油脂',p:1,kw:['油','酱','醋','芥末','胡椒','沙拉酱','奶油','猪油','豆豉','豆瓣','咖喱','味精','白糖','冰糖','红糖','砂糖','蜂蜜','蔗糖'],
+  v:{cal:300,p:3,f:26,c:15,folate:5,ca:15,fiber:1,va:5,vb:0.05,vc:1,vd:0,ve:1}},
+ {n:'酒水饮料',p:1,kw:['酒','汁','茶','咖啡','可乐','汽水','奶茶','苏打水','豆浆','奶','水'],
+  suffix:/(?:汁|茶|奶|酒|水|饮|咖啡|可乐|汽水|酸奶)$/,
+  v:{cal:45,p:0.6,f:0.3,c:9,folate:2,ca:10,fiber:0.1,va:3,vb:0.04,vc:2,vd:0,ve:0.1}},
+ {n:'甜点零食',p:1,kw:['蛋糕','饼干','巧克力','冰淇淋','雪糕','薯片','爆米花','果冻','布丁','麻花','辣条','糖果','月饼','糕','酥','挞','零食','甜点','威化','干脆面','蜜饯'],
+  v:{cal:350,p:5,f:15,c:50,folate:20,ca:50,fiber:2,va:30,vb:0.15,vc:1,vd:0.3,ve:1}},
+ {n:'快餐油炸',p:1,kw:['披萨','热狗','薯条','炸鸡','炸串','油炸','烧烤','烤串'],
+  v:{cal:280,p:12,f:14,c:28,folate:20,ca:40,fiber:2,va:20,vb:0.3,vc:2,vd:0.2,ve:0.6}},
+ {n:'坚果种子',p:1,kw:['核桃','花生','杏仁','腰果','开心果','瓜子','芝麻','松子','坚果','果仁','碧根','夏威夷','榛','巴旦木'],
+  v:{cal:570,p:20,f:49,c:20,folate:80,ca:90,fiber:7,va:5,vb:0.5,vc:1,vd:0,ve:5}},
+ {n:'蛋奶豆制品',kw:['蛋','奶','豆腐','豆浆','酸奶','芝士','起司','奶酪','乳','豆干'],
+  v:{cal:120,p:8,f:7,c:6,folate:35,ca:90,fiber:0.8,va:60,vb:0.3,vc:2,vd:1,ve:0.8}},
+ {n:'蔬菜',kw:['菜','菇','菌','萝卜','葱','蒜','姜','洋葱','芹','菠','韭菜','芥兰','空心菜','茼蒿','豆角','四季豆','豌豆','茄子','藕','芋','山药','笋','海带','紫菜','椒','南瓜','黄瓜','苦瓜','丝瓜','冬瓜','番茄','西红柿','土豆','马铃薯','番薯','地瓜','玉米','芽','秋葵','香菜','花菜','生菜','西兰花','白菜','卷心','包菜','莴','木耳','苋菜','荸荠'],
+  v:{cal:30,p:2,f:0.4,c:5,folate:40,ca:40,fiber:2.5,va:200,vb:0.15,vc:25,vd:0,ve:0.8}},
+ {n:'水果',kw:['果','莓','瓜','蕉','桃','李','杏','梨','橘','桔','橙','柚','柠檬','椰','榴莲','荔枝','龙眼','樱桃','葡萄','芒果','石榴','猕猴桃','火龙果','木瓜','菠萝','山竹','枇杷','柿','枣','百香','牛油果','鳄梨','番石榴','莲雾','哈密','杨梅','杨桃','沙棘','橄榄','罗汉果','山楂','甘蔗'],
+  v:{cal:55,p:0.8,f:0.3,c:13,folate:15,ca:12,fiber:2,va:25,vb:0.06,vc:15,vd:0,ve:0.4}},
+ {n:'海鲜水产',kw:['鱼','虾','蟹','贝','鱿','墨鱼','蛤','蚝','鲍','鳗','龙虾','海鲜','鳝','鲤','鲫','鲈','带鱼','金枪','三文','吞拿','生鱼','海参','海蜇','干贝','淡菜','螺','蛏'],
+  v:{cal:120,p:20,f:4,c:1,folate:12,ca:50,fiber:0,va:30,vb:0.5,vc:1,vd:3,ve:0.8}},
+ {n:'肉类',kw:['肉','排骨','蹄','翅','腿','腩','里脊','鸭','鸡','猪','牛','羊','鹅','兔','香肠','火腿','培根','午餐肉','肉松','肉干','腊肉','叉烧','烧腊','骨头','牛排','猪排','肉丸','贡丸'],
+  v:{cal:200,p:17,f:13,c:0.5,folate:8,ca:15,fiber:0,va:15,vb:0.5,vc:0,vd:0.3,ve:0.4}}
+];
+const FOOD_COMPOSITE={n:'复合家常菜',v:{cal:130,p:7,f:7,c:8,folate:25,ca:40,fiber:1.5,va:40,vb:0.25,vc:6,vd:0.2,ve:0.8}};
+const FOOD_OTHER={n:'其他食物',v:{cal:150,p:6,f:6,c:15,folate:20,ca:30,fiber:1.5,va:30,vb:0.2,vc:4,vd:0.2,ve:0.5}};
+function estimateFood(q){
+  q=(q||'').trim(); if(!q) return null;
+  const pri=FOOD_CATS.filter(c=>c.p&&c.kw.some(k=>q.indexOf(k)>=0)&&(!c.no||!c.no.test(q))
+    &&(!c.suffix||c.suffix.test(q)));
+  let src;
+  if(pri.length) src=pri[0];
+  else{
+    const hits=FOOD_CATS.filter(c=>!c.p&&c.kw.some(k=>q.indexOf(k)>=0));
+    if(hits.length>=2) src=FOOD_COMPOSITE;
+    else if(hits.length===1) src=hits[0];
+    else src=FOOD_OTHER;
+  }
+  return Object.assign({n:q, a:[], est:1, cat:src.n}, src.v);
+}
 function findFood(q){
   q=(q||'').trim(); if(!q) return null;
   let hit=FOOD_DB.find(f=>f.n===q||f.n.indexOf(q)===0||(f.a||[]).indexOf(q)>=0);
@@ -2016,22 +2178,21 @@ function nfApplyAuto(){
   const raw=document.getElementById('nf_name').value.trim();
   const por=parsePortion(raw);
   const q=por?por.food:raw;
-  const hit=findFood(q);
+  let hit=findFood(q);
+  const est=!hit;
+  if(!hit) hit=estimateFood(q);   // 未收录食物 → 按分类智能估算（保证任何食物都能算）
   nfMatched=hit;
   const hint=document.getElementById('nf_autoHint');
   const sug=document.getElementById('nf_suggest');
   let qty=parseFloat(document.getElementById('nf_qty').value||'100')||100;
   let porTxt='';
   if(por && !nfQtyTouched){
-    qty=unitGrams(por.unit, hit?hit.n:q, por.count);
+    qty=unitGrams(por.unit, hit&&!hit.est?hit.n:q, por.count);
     document.getElementById('nf_qty').value=qty;
     porTxt=por.raw+'≈'+qty+'g';
   }
   if(!hit){
-    hint.textContent = raw
-      ? (por ? '份量已按「'+por.raw+'」算为 '+qty+'g，但未匹配到内置食物，可手动填写营养值。'
-             : '未匹配到内置食物，可手动填写营养值。')
-      : '';
+    hint.textContent = raw ? '请输入食物名称。' : '';
     sug.innerHTML='';
     return false;
   }
@@ -2044,9 +2205,27 @@ function nfApplyAuto(){
     if(raw2) out.push(NUTRI_LABELS[f]+(f==='cal'?Math.round(v):Math.round(v*10)/10)+NUTRI_UNITS[f]);
   });
   nfAutoDirty=false;
-  hint.textContent='✅ 已按「'+hit.n+'」'+(porTxt||qty+'g')+' 自动计算：'+out.join(' · ');
+  if(est){
+    hint.innerHTML='🔢 「'+esc(raw)+'」不在精确库里，已按<b>【'+esc(hit.cat)+'】</b>'
+      +(porTxt||(qty+'g'))+'估算：'+esc(out.join(' · '))
+      +'　<span style="color:var(--orange)">（估算值，可手动改；拍照更准）</span>';
+  }else{
+    hint.textContent='✅ 已按「'+hit.n+'」'+(porTxt||qty+'g')+' 自动计算：'+out.join(' · ');
+  }
   // 相似食物建议
-  const sims=FOOD_DB.filter(f=>f!==hit&&(f.n.indexOf(hit.n.slice(0,2))>=0||(hit.a||[]).some(al=>f.n.indexOf(al)>=0))).slice(0,4);
+  let sims;
+  if(est){
+    sims=FOOD_DB.filter(f=>(f.a||[]).some(al=>q.indexOf(al)>=0||al.indexOf(q)>=0)
+      || f.n.indexOf(q)>=0 || q.indexOf(f.n)>=0
+      || (hit.cat==='水果'&&['苹果','香蕉','橙子','葡萄','西瓜','草莓','蓝莓','芒果'].indexOf(f.n)>=0)
+      || (hit.cat==='蔬菜'&&['西兰花','菠菜','番茄','黄瓜','胡萝卜'].indexOf(f.n)>=0)
+      || (hit.cat==='肉类'&&['鸡胸肉','瘦猪肉','瘦牛肉'].indexOf(f.n)>=0)
+      || (hit.cat==='海鲜水产'&&['虾','三文鱼','金枪鱼'].indexOf(f.n)>=0)
+      || (hit.cat==='主食谷物'&&['米饭','面条','面包','馒头'].indexOf(f.n)>=0));
+    sims=sims.filter((f,i,a)=>a.indexOf(f)===i).slice(0,4);
+  }else{
+    sims=FOOD_DB.filter(f=>f!==hit&&(f.n.indexOf(hit.n.slice(0,2))>=0||(hit.a||[]).some(al=>f.n.indexOf(al)>=0))).slice(0,4);
+  }
   sug.innerHTML=sims.length?('不是这些？ '+sims.map(f=>'<button type="button" class="btn sm gray" data-food="'+f.n+'" style="padding:2px 8px;font-size:11px">'+f.n+'</button>').join('')):'';
   sug.querySelectorAll('[data-food]').forEach(b=>b.onclick=()=>{
     document.getElementById('nf_name').value=b.dataset.food; nfQtyTouched=false; nfApplyAuto();

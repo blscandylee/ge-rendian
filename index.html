@@ -291,6 +291,7 @@ textarea{resize:vertical;min-height:60px}
 .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .quick button{border:1px solid var(--line);background:#f8fafc;border-radius:6px;font-size:11.5px;padding:3px 8px;cursor:pointer;font-family:inherit;color:#475569}
 .quick button:hover{border-color:var(--blue);color:var(--blue)}
+.quick button.on{background:#eef2ff!important;border-color:var(--blue)!important;color:var(--blue)!important;font-weight:600}
 
 /* 统计 */
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
@@ -863,10 +864,6 @@ body.locked{overflow:hidden}
       </div>
       <div class="form-row">
         <div class="fg">
-          <label for="nf_qty">份量(克)</label>
-          <input type="number" id="nf_qty" min="1" step="1" value="100">
-        </div>
-        <div class="fg">
           <label for="nf_cal">卡路里</label>
           <input type="number" id="nf_cal" min="0" step="1" placeholder="如 250">
         </div>
@@ -883,17 +880,31 @@ body.locked{overflow:hidden}
           <input type="number" id="nf_carb" min="0" step="0.1" placeholder="如 30.0">
         </div>
       </div>
-      <div class="quick" id="nf_unitBtns" style="margin:0 0 10px">
-        <button type="button" data-s="小" style="background:#f0fdf4;border-color:#bbf7d0">🟢 小份</button>
-        <button type="button" data-s="中" style="background:#fff7ed;border-color:#fed7aa">🟠 中份</button>
-        <button type="button" data-s="大" style="background:#fef2f2;border-color:#fecaca">🔴 大份</button>
-        <span style="font-size:12px;color:var(--sub)">或按单位：</span>
-        <button type="button" data-u="个">🥚 一个</button>
-        <button type="button" data-u="杯">🥛 一杯</button>
-        <button type="button" data-u="碗">🍚 一碗</button>
-        <button type="button" data-u="片">🍞 一片</button>
-        <button type="button" data-u="勺">🥄 一勺</button>
-        <button type="button" data-u="份">🍽 一份</button>
+      <div class="form-row">
+        <div class="fg">
+          <label>分量选择</label>
+          <div class="quick" id="nf_sizeBtns" style="margin-top:0">
+            <button type="button" data-s="小" style="background:#f0fdf4;border-color:#bbf7d0">🟢 小份</button>
+            <button type="button" data-s="中" style="background:#fff7ed;border-color:#fed7aa">🟠 中份</button>
+            <button type="button" data-s="大" style="background:#fef2f2;border-color:#fecaca">🔴 大份</button>
+          </div>
+        </div>
+        <div class="fg">
+          <label for="nf_count">数量（自定义）</label>
+          <input type="number" id="nf_count" min="0" step="any" value="1">
+        </div>
+      </div>
+      <div class="fg full">
+        <label>食物单位</label>
+        <div class="quick" id="nf_unitBtns" style="margin-top:0">
+          <button type="button" data-u="">🍽 一份</button>
+          <button type="button" data-u="克">⚖️ 克</button>
+          <button type="button" data-u="个">🥚 个</button>
+          <button type="button" data-u="杯">🥛 杯</button>
+          <button type="button" data-u="碗">🍚 碗</button>
+          <button type="button" data-u="片">🍞 片</button>
+          <button type="button" data-u="勺">🥄 勺</button>
+        </div>
       </div>
       <div class="form-row">
         <div class="fg">
@@ -2117,7 +2128,7 @@ function openNutri(date){
   document.getElementById('nutriTitleTxt').textContent='🍎 记一餐';
   document.getElementById('nf_id').value='';
   document.getElementById('nf_name').value='';
-  document.getElementById('nf_qty').value='100';
+  nfSetSize('中'); nfSetUnit(''); document.getElementById('nf_count').value='1';
   nfQtyTouched=false;
   NUTRI_FIELDS.forEach(f=>{ document.getElementById('nf_'+f).value=''; });
   document.getElementById('nf_autoHint').textContent='';
@@ -2135,7 +2146,7 @@ function openNutriEdit(id){
   document.getElementById('nutriTitleTxt').textContent='🍎 编辑营养记录';
   document.getElementById('nf_id').value=i.id;
   document.getElementById('nf_name').value=i.nutriName||i.title||'';
-  document.getElementById('nf_qty').value=i.qty||'100';
+  nfSetSize(''); nfSetUnit('克'); document.getElementById('nf_count').value=(i.qty!=null?i.qty:100);
   nfQtyTouched=true;
   NUTRI_FIELDS.forEach(f=>{ document.getElementById('nf_'+f).value=(i[f]!==undefined&&i[f]!==null&&i[f]!=='')?i[f]:''; });
   document.getElementById('nf_autoHint').textContent='';
@@ -2165,6 +2176,29 @@ const FOOD_KEY={cal:'cal',protein:'p',fat:'f',carb:'c',folate:'folate',calcium:'
 const NUTRI_UNITS={cal:'',protein:'g',fat:'g',carb:'g',folate:'μg',calcium:'mg',fiber:'g',va:'μg',vb:'mg',vc:'mg',vd:'μg',ve:'mg'};
 const NUTRI_LABELS={cal:'卡路里',protein:'蛋白质',fat:'脂肪',carb:'碳水',folate:'叶酸',calcium:'钙',fiber:'膳食纤维',va:'维A',vb:'维B',vc:'维C',vd:'维D',ve:'维E'};
 let nfMatched=null, nfAutoDirty=false, nfQtyTouched=false;
+/* ---- 三组份量控件：分量选择(小/中/大) × 数量 × 食物单位 ---- */
+function nfSetSize(s){
+  document.querySelectorAll('#nf_sizeBtns button[data-s]').forEach(b=>b.classList.toggle('on', b.dataset.s===s));
+}
+function nfSetUnit(u){
+  document.querySelectorAll('#nf_unitBtns button[data-u]').forEach(b=>b.classList.toggle('on', b.dataset.u===u));
+}
+function nfActive(sel,attr){ const b=document.querySelector(sel+' button['+attr+'].on'); return b?b.getAttribute(attr):null; }
+function nfCountVal(){ const v=parseFloat(document.getElementById('nf_count').value); return isNaN(v)?1:v; }
+/* 当前控件 → 克数：单位=克 → 数量即克；单位=个/杯… → 数量×单位克数；否则 分量×数量 */
+function nfGrams(){
+  const raw=document.getElementById('nf_name').value.trim();
+  const por=parsePortion(raw);
+  const q=por?por.food:raw;
+  const hit=nfMatched||findFood(q);
+  const fname=hit&&!hit.est?hit.n:q;
+  const c=nfCountVal();
+  const u=nfActive('#nf_unitBtns','data-u');
+  if(u==='克') return Math.round(c);
+  if(u) return unitGrams(u, fname, c);
+  const s=nfActive('#nf_sizeBtns','data-s')||'中';
+  return Math.round(sizeGrams(s, fname)*c);
+}
 /* ---- 份量识别：「一碗米饭」「两个鸡蛋」→ 克数 ---- */
 const UNIT_G={'个':100,'只':100,'颗':100,'杯':250,'碗':200,'片':30,'勺':15,'匙':15,'块':50,'条':100,'瓶':500,'罐':330,'份':150,'盘':300,'包':100,'袋':100};
 const UNIT_OVERRIDE={
@@ -2224,13 +2258,15 @@ function nfApplyAuto(){
   nfMatched=hit;
   const hint=document.getElementById('nf_autoHint');
   const sug=document.getElementById('nf_suggest');
-  let qty=parseFloat(document.getElementById('nf_qty').value||'100')||100;
-  let porTxt='';
   if(por && !nfQtyTouched){
-    qty=unitGrams(por.unit, hit&&!hit.est?hit.n:q, por.count);
-    document.getElementById('nf_qty').value=qty;
-    porTxt=por.raw+'≈'+qty+'g';
+    // 名字里带份量（如「一碗米饭」）→ 自动同步到 数量/单位 控件
+    document.getElementById('nf_count').value=por.count;
+    if(por.unit==='份') nfSetUnit('');
+    else if(document.querySelector('#nf_unitBtns button[data-u="'+por.unit+'"]')) nfSetUnit(por.unit);
+    else{ nfSetUnit('克'); document.getElementById('nf_count').value=unitGrams(por.unit, hit&&!hit.est?hit.n:q, por.count); }
   }
+  const qty=nfGrams();
+  const porTxt=por?(por.raw+'≈'+qty+'g'):'';
   if(!hit){
     hint.textContent = raw ? '请输入食物名称。' : '';
     sug.innerHTML='';
@@ -2273,36 +2309,21 @@ function nfApplyAuto(){
   return true;
 }
 document.getElementById('nf_name').addEventListener('input',()=>{ nfQtyTouched=false; nfApplyAuto(); });
-document.getElementById('nf_qty').addEventListener('input',()=>{ nfQtyTouched=true; nfApplyAuto(); });
-/* 快捷单位按钮：一个/一杯/一碗/一片/一勺/一份 */
+document.getElementById('nf_count').addEventListener('input',()=>{ nfQtyTouched=true; nfApplyAuto(); });
+/* 快捷单位按钮：一份/克/个/杯/碗/片/勺 */
 document.querySelectorAll('#nf_unitBtns button[data-u]').forEach(b=>{
   b.onclick=()=>{
-    const u=b.dataset.u;
-    const raw=document.getElementById('nf_name').value.trim();
-    const por=parsePortion(raw);
-    const q=por?por.food:raw;
-    const hit=findFood(q);
-    const cnt=(por&&por.unit===u)?por.count:1;
-    const g=unitGrams(u, hit?hit.n:q, cnt);
-    nfQtyTouched=true;
-    document.getElementById('nf_qty').value=g;
+    nfSetSize(''); nfSetUnit(b.dataset.u); nfQtyTouched=true;
     nfApplyAuto();
-    toast('份量 ≈ '+cnt+u+'（'+g+'g）');
+    toast('单位：'+(b.dataset.u||'一份')+'（'+nfGrams()+'g）');
   };
 });
-/* 小份/中份/大份按钮 */
-document.querySelectorAll('#nf_unitBtns button[data-s]').forEach(b=>{
+/* 分量选择：小份/中份/大份（与食物单位互斥，选分量即回到「份」模式） */
+document.querySelectorAll('#nf_sizeBtns button[data-s]').forEach(b=>{
   b.onclick=()=>{
-    const s=b.dataset.s;
-    const raw=document.getElementById('nf_name').value.trim();
-    const por=parsePortion(raw);
-    const q=por?por.food:raw;
-    const hit=findFood(q);
-    const g=sizeGrams(s, hit?hit.n:q);
-    nfQtyTouched=true;
-    document.getElementById('nf_qty').value=g;
+    nfSetUnit(''); nfSetSize(b.dataset.s); nfQtyTouched=true;
     nfApplyAuto();
-    toast(s+'份 ≈ '+g+'g');
+    toast(b.dataset.s+'份 ≈ '+nfGrams()+'g');
   };
 });
 NUTRI_FIELDS.forEach(f=>{
@@ -2354,7 +2375,7 @@ document.getElementById('nutriForm').onsubmit=function(e){
   const time=document.getElementById('nf_time').value.trim();
   const repeat='';
   const note=document.getElementById('nf_note').value.trim();
-  const qty=parseFloat(document.getElementById('nf_qty').value||'100')||100;
+  const qty=nfGrams();
   const old=id?items.find(x=>x.id===id):null;
   const sameTiming=!!old && old.time===time && old.date===date && (old.repeat||'')===repeat;
   const rec={ id:id||uid(), title:name, date:date, time:time, note:note, repeat:repeat,

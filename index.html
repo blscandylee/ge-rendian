@@ -780,12 +780,13 @@ body.locked{overflow:hidden}
           <label for="f_repeat">重复</label>
           <select id="f_repeat">
             <option value="">不重复</option>
+            <option value="weekly">🔁 每周重复</option>
             <option value="monthly">🔁 每个月重复</option>
             <option value="yearly">🔁 每年重复</option>
           </select>
         </div>
         <div class="fg" style="display:flex;align-items:flex-end">
-          <div class="note" style="margin:0;width:100%">例如生日选「每年」，房租／薪水选「每个月」。重复记录会出现在之后的月历里。</div>
+          <div class="note" style="margin:0;width:100%">例如健身／周会选「每周」，房租／薪水选「每个月」，生日选「每年」。重复记录会出现在之后的月历和星期里。</div>
         </div>
       </div>
       <div class="fg full">
@@ -1596,16 +1597,23 @@ function remindAt(it, date){
   d.setMinutes(d.getMinutes() - Number(it.lead));
   return d;
 }
-/* ===== 重复记录（每月／每年） ===== */
+/* ===== 重复记录（每周／每月／每年） ===== */
 function daysInMonth(y,m){ return new Date(y,m+1,0).getDate(); }
 /* 返回该记录在 y 年 m 月（0–11）的 occurrence 日期；没有则 null。
-   每月／每年重复时，若当月没有原来的日号（如 31 号），自动落在当月最后一天。 */
+   每月／每年重复时，若当月没有原来的日号（如 31 号），自动落在当月最后一天。
+   每周重复返回该月内第一次出现的日期。 */
 function occurrenceInMonth(it,y,m){
   if(!it||!it.date) return null;
   const a=parseD(it.date);
   if(isNaN(a.getTime())) return null;
   if(!it.repeat){
     return (a.getFullYear()===y&&a.getMonth()===m)?fmtD(a):null;
+  }
+  if(it.repeat==='weekly'){
+    const first=new Date(y,m,1);
+    const off=(first.getDay()-a.getDay()+7)%7;
+    const s=fmtD(new Date(y,m,1+off));
+    return s>=it.date?s:null;
   }
   if(it.repeat==='monthly'){
     const s=fmtD(new Date(y,m,Math.min(a.getDate(),daysInMonth(y,m))));
@@ -1618,8 +1626,34 @@ function occurrenceInMonth(it,y,m){
   }
   return null;
 }
+/* 每周重复在该月内的所有出现日期（收支统计用） */
+function occurrencesInMonth(it,y,m){
+  if(!it||!it.date) return [];
+  const a=parseD(it.date);
+  if(isNaN(a.getTime())) return [];
+  if(it.repeat!=='weekly'){
+    const s=occurrenceInMonth(it,y,m);
+    return s?[s]:[];
+  }
+  const out=[];
+  const days=daysInMonth(y,m);
+  for(let d=1;d<=days;d++){
+    const s=fmtD(new Date(y,m,d));
+    if(s<it.date) continue;
+    const cur=new Date(y,m,d);
+    if(Math.round((cur-a)/86400000)%7===0) out.push(s);
+  }
+  return out;
+}
 function occursOn(it,date){
-  if(!date) return false;
+  if(!date||!it) return false;
+  if(it.repeat==='weekly'){
+    if(!it.date) return false;
+    const a=parseD(it.date), d=parseD(date);
+    if(isNaN(a.getTime())||isNaN(d.getTime())) return false;
+    if(d<a) return false;
+    return Math.round((d-a)/86400000)%7===0;
+  }
   const p=date.split('-');
   return occurrenceInMonth(it,+p[0],+p[1]-1)===date;
 }
@@ -1630,7 +1664,7 @@ function nextOccDate(it){
   for(let k=0;k<800;k++){
     const d=new Date(start); d.setDate(start.getDate()+k);
     const s=fmtD(d);
-    if(occurrenceInMonth(it,d.getFullYear(),d.getMonth())!==s) continue;
+    if(!occursOn(it,s)) continue;
     const at=remindAt(it,s);
     if(!at) return s;
     if(at.getTime()>Date.now()-86400000) return s;
@@ -1638,6 +1672,11 @@ function nextOccDate(it){
   return it.date;
 }
 function itemMinutes(i){ const t=parseTime(i.time); return t?t.h*60+t.m:9999; }
+/* 重复周期文字：每周／每月／每年／'' */
+function repText(it){
+  if(!it||!it.repeat) return '';
+  return it.repeat==='weekly'?'每周':(it.repeat==='monthly'?'每月':(it.repeat==='yearly'?'每年':''));
+}
 function itemsOn(date){ return items.filter(i=>occursOn(i,date)).sort((a,b)=>itemMinutes(a)-itemMinutes(b)); }
 
 /* ================= 营养计算 ================= */
@@ -1756,7 +1795,8 @@ function cell(d,out,today){
   list.slice(0,2).forEach(i=>{
     const bell=(i.lead!==undefined&&i.lead!==null&&i.lead!=='');
     const mc=i.done?' done':(i.amount?(isIncome(i)?' income':' money'):(bell?' bell':''));
-    mi+='<div class="mi'+mc+'"><i class="md"></i><span>'+(i.repeat?'🔁 ':'')+esc(i.title)+'</span></div>';
+    const repTxt=i.repeat?('🔁 '+(i.repeat==='weekly'?'每周':(i.repeat==='monthly'?'每月':'每年'))+' '):'';
+    mi+='<div class="mi'+mc+'"><i class="md"></i><span>'+repTxt+esc(i.title)+'</span></div>';
   });
   if(list.length>2) mi+='<div class="mi more">+'+(list.length-2)+' 条…</div>';
   const lunTxt=fest||(l?l.text:'');
@@ -1815,7 +1855,7 @@ function rowHTML(i, date){
   const t=parseTime(i.time);
   const bell=(i.lead!==undefined&&i.lead!==null&&i.lead!=='');
   const ra=remindAt(i, date||i.date);
-  const rep=i.repeat==='monthly'?'🔁 每月':(i.repeat==='yearly'?'🔁 每年':'');
+  const rep=i.repeat==='weekly'?'🔁 每周':(i.repeat==='monthly'?'🔁 每月':(i.repeat==='yearly'?'🔁 每年':''));
   // 营养小计
   let nutriHtml = '';
   if(i.type==='nutrition'){
@@ -1910,7 +1950,7 @@ function renderWeek(){
         const bell=(it.lead!==undefined&&it.lead!==null&&it.lead!=='');
         return '<div class="wk-allday'+(it.done?' done':'')+'" onclick="editItem(\''+it.id+'\')" title="'+esc(it.title)+'">'
           +'<input type="checkbox"'+(it.done?' checked':'')+' title="完成打勾" onclick="event.stopPropagation()" onchange="toggleDone(\''+it.id+'\',this.checked)">'
-          +(it.amount?'💰':'')+(bell?'🔔':'')+esc(it.title)+'</div>';
+          +(it.amount?'💰':'')+(bell?'🔔':'')+(it.repeat?'🔁'+repText(it)+' ':'')+esc(it.title)+'</div>';
       }).join('')+'</div>';
     });
     untimedRow+='</div>';
@@ -1945,7 +1985,7 @@ function renderWeek(){
       inner+='<div class="wk-ev'+cls+'" onclick="event.stopPropagation();editItem(\''+it.id+'\')" style="top:'+top.toFixed(1)+'px;height:'+hgt+'px;left:calc('+left+'% + 2px);width:calc('+w+'% - 4px)">'
         +'<input type="checkbox" class="wk-cb"'+(it.done?' checked':'')+' title="完成打勾" onclick="event.stopPropagation()" onchange="toggleDone(\''+it.id+'\',this.checked)">'
         +'<b>'+pad(o.t.h)+':'+pad(o.t.m)+(it.amount?' 💰':'')+(bell?' 🔔':'')+'</b>'
-        +'<span class="xt">'+esc(it.title)+'</span></div>';
+        +'<span class="xt">'+(it.repeat?'🔁'+repText(it)+' ':'')+esc(it.title)+'</span></div>';
     });
     cols+='<div class="wk-col" onclick="quickAddAt(\''+x.s+'\',event)">'+inner+'</div>';
   });
@@ -1974,8 +2014,8 @@ function renderMoney(){
   const inMonth=[];
   items.forEach(function(i){
     if(!i.amount) return;
-    const occ=occurrenceInMonth(i,viewY,viewM);
-    if(occ) inMonth.push(Object.assign({},i,{date:occ}));
+    const occs=occurrencesInMonth(i,viewY,viewM);
+    occs.forEach(function(occ){ inMonth.push(Object.assign({},i,{date:occ})); });
   });
   const incList=inMonth.filter(isIncome), expList=inMonth.filter(isExpense);
   const inc=incList.reduce((a,b)=>a+moneyAmt(b),0);
@@ -2349,7 +2389,7 @@ function renderBell(){
     else if(fired) pill='<span class="pill fired">已提醒</span>';
     else if(o.at>now) pill='<span class="pill wait">待提醒</span>';
     else pill='<span class="pill off">已过期</span>';
-    const rep=i.repeat?(' · 🔁 '+(i.repeat==='monthly'?'每月':'每年')):'';
+    const rep=i.repeat?(' · 🔁 '+(i.repeat==='weekly'?'每周':(i.repeat==='monthly'?'每月':'每年'))):'';
     return '<div class="rem'+(o.at&&o.at<now&&!fired?' past':'')+'">'
       +'<div class="rb"><div class="rt">'+(i.amount?'💰':'🔔')+' '+esc(i.title)+'</div>'
       +'<div class="rd">'+esc(o.date)+(o.at?(' · '+fmtDT(o.at)):' · '+(i.time||'时间未填'))
@@ -3296,7 +3336,7 @@ function beep(times){
 let alarmTimer=null;
 function showAlarm(it,dt,occ){
   const ds=occ||it.date;
-  const rep=it.repeat?('（🔁 '+(it.repeat==='monthly'?'每月':'每年')+'）'):'';
+  const rep=it.repeat?('（🔁 '+(it.repeat==='weekly'?'每周':(it.repeat==='monthly'?'每月':'每年'))+'）'):'';
   document.getElementById('alTitle').textContent='⏰ 到点提醒';
   document.getElementById('alText').textContent=it.title;
   document.getElementById('alTime').textContent=ds+' '+(dt?pad(dt.getHours())+':'+pad(dt.getMinutes()):'')+(it.note?(' · '+it.note):'')+rep;
@@ -3406,7 +3446,7 @@ function exportICS(){
       'DTSTAMP:'+icsUTCDT(now),
       'DTSTART:'+icsLocalDT(start),
       'DURATION:PT15M',
-      ...(it.repeat?['RRULE:FREQ='+(it.repeat==='monthly'?'MONTHLY':'YEARLY')]:[]),
+      ...(it.repeat?['RRULE:FREQ='+(it.repeat==='weekly'?'WEEKLY':(it.repeat==='monthly'?'MONTHLY':'YEARLY'))]:[]),
       'SUMMARY:'+icsEsc((it.amount?(isIncome(it)?'💰':'💸'):'🔔')+' '+it.title),
       'DESCRIPTION:'+icsEsc((it.note?it.note+'\n':'')+'来自「个人点滴」的提醒'),
       'TRANSP:TRANSPARENT',
